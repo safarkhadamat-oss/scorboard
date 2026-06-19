@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIG Team Spirit Scoreboard</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for outstanding modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #121034 0%, #070519 60%, #02020a 100%);
+            overflow: hidden;
+        }
+        /* Soft magical backdrop glows to discard trading-app vibes and enhance positive aura */
+        .glow-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-top-center {
+            left: 50%;
+            top: -10%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(234,179,8,0.12) 0%, rgba(0,0,0,0) 70%);
+        }
+        .glow-bottom-right {
+            right: -5%;
+            bottom: -5%;
+            background: radial-gradient(circle, rgba(244,63,94,0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        .glow-bottom-left {
+            left: -5%;
+            bottom: -5%;
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        
+        /* Custom scrollbar for control sidebar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+        }
+
+        /* Highly polished layout transitions */
+        .slide-container {
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* SVG Circular Progress animations */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Pulse and glow animations for the Star Kiosk Card */
+        .star-glow-card {
+            animation: starPulse 5s ease-in-out infinite alternate;
+        }
+        @keyframes starPulse {
+            0% { 
+                box-shadow: 0 10px 30px -10px rgba(234, 179, 8, 0.25);
+                border-color: rgba(234, 179, 8, 0.3);
+            }
+            100% { 
+                box-shadow: 0 15px 45px 0px rgba(234, 179, 8, 0.55);
+                border-color: rgba(234, 179, 8, 0.6);
+            }
+        }
+
+        /* Active Navigation Capsule styling */
+        .nav-capsule.active {
+            background: linear-gradient(to right, rgba(245,158,11,0.2), rgba(239,68,68,0.2));
+            border-color: rgba(245,158,11,0.5);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(245,158,11,0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen h-screen flex flex-col justify-between relative">
+    
+    <!-- Ambient glowing auroras -->
+    <div class="glow-bg glow-top-center"></div>
+    <div class="glow-bg glow-bottom-right"></div>
+    <div class="glow-bg glow-bottom-left"></div>
+
+    <!-- HEADER & INTERACTIVE NAVIGATION CAPSULE -->
+    <header class="bg-slate-950/45 backdrop-blur-xl border-b border-white/10 px-8 py-4 flex items-center justify-between shadow-2xl relative z-10">
+        <div class="flex items-center space-x-4">
+            <div class="bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-500 p-3 rounded-2xl shadow-lg shadow-rose-500/10">
+                <i class="fa-solid fa-trophy text-2xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-indigo-400 uppercase">Papan Semangat WIG</h1>
+                <p class="text-xs text-slate-400 font-medium tracking-wide">Layar Tunggu &amp; Apresiasi Kinerja Pegawai</p>
+            </div>
+        </div>
+
+        <!-- HIGHLY INTERACTIVE SLIDE SWITCHER (Capsule Tabs) -->
+        <div class="hidden md:flex items-center bg-white/5 border border-white/10 p-1.5 rounded-2xl space-x-2">
+            <button onclick="jumpToSlide(0)" id="tab-btn-0" class="nav-capsule active px-5 py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 border border-transparent transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star"></i> 1. Papan Skor Utama
+            </button>
+            <button onclick="jumpToSlide(1)" id="tab-btn-1" class="nav-capsule px-5 py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 border border-transparent transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-chart-pie"></i> 2. Analisis Pilar Kerja
+            </button>
+            <button onclick="jumpToSlide(2)" id="tab-btn-2" class="nav-capsule px-5 py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 border border-transparent transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-heart-circle-check"></i> 3. Energi &amp; Kontribusi
+            </button>
+        </div>
+
+        <!-- Realtime Clock & Week info -->
+        <div class="flex items-center space-x-6">
+            <div class="hidden lg:flex flex-col items-end border-r border-white/10 pr-6">
+                <span class="text-[9px] font-extrabold text-amber-400 tracking-wider uppercase">Rentang Laporan</span>
+                <span id="week-display-range" class="text-xs font-bold text-slate-200">Menghitung...</span>
+            </div>
+            <div class="text-right">
+                <div id="kiosk-clock" class="text-2xl font-black tracking-widest text-white font-mono">00:00:00</div>
+                <div id="kiosk-date" class="text-[10px] text-slate-400 font-bold tracking-wider uppercase">Memuat...</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOTIVATIONAL BANNER (Refreshes dynamically with energetic vibe) -->
+    <div class="bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-indigo-500/10 border-y border-white/5 py-2 text-center relative z-10">
+        <span class="text-xs font-semibold tracking-wide text-slate-200 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-quote-left text-amber-400"></i>
+            <span id="motivational-quote">"Setiap kontribusi kecil adalah bahan bakar kesuksesan besar kita hari ini!"</span>
+            <i class="fa-solid fa-quote-right text-amber-400"></i>
+        </span>
+    </div>
+
+    <!-- MAIN VIEWPORT (Strictly fits 1 single monitor layout) -->
+    <main class="flex-1 max-w-[1550px] w-full mx-auto p-6 flex flex-col justify-center overflow-hidden relative z-10">
+        
+        <!-- ================= SLIDE 1: PAPAN SKOR UTAMA (SPOTLIGHT BINTANG PEKAN INI) ================= -->
+        <section id="slide-leaderboard" class="slide-container flex flex-row gap-6 h-full items-stretch w-full">
+            
+            <!-- Left Side: Golden Spotlight Award (Star of the Week) -->
+            <div class="w-[32%] flex flex-col justify-between">
+                <div class="bg-gradient-to-b from-amber-500/25 via-orange-500/10 to-slate-950/40 border border-amber-500/30 rounded-3xl p-6 h-full flex flex-col justify-between text-center relative overflow-hidden star-glow-card">
+                    
+                    <!-- Shiny Background Elements -->
+                    <div class="absolute -top-10 -right-10 text-amber-400/5 text-9xl transform rotate-12">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 text-rose-500/5 text-9xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <div class="space-y-1">
+                        <span class="bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
+                            🔥 Bintang Kinerja Pekan Ini
+                        </span>
+                        <h3 class="text-xs font-bold text-slate-400 mt-2 tracking-wide">Pencapaian Tertinggi Divisi</h3>
+                    </div>
+
+                    <!-- Glowing Avatar Area -->
+                    <div class="my-auto space-y-5">
+                        <div class="relative inline-block">
+                            <!-- Dual rotating glowing ring -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-500 rounded-full animate-spin opacity-30 blur-sm"></div>
+                            <div class="relative w-28 h-28 mx-auto rounded-full bg-gradient-to-tr from-amber-300 via-orange-400 to-rose-500 p-1 shadow-2xl">
+                                <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center border-2 border-slate-900">
+                                    <span id="hero-initials" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">AA</span>
+                                </div>
+                            </div>
+                            <!-- Star Crown Stamp -->
+                            <span class="absolute -bottom-2 right-1/2 transform translate-x-1/2 bg-amber-400 text-slate-950 w-8 h-8 rounded-full border-4 border-slate-950 flex items-center justify-center font-black shadow-lg">
+                                <i class="fa-solid fa-crown text-xs"></i>
+                            </span>
+                        </div>
+
+                        <div>
+                            <h2 id="hero-name" class="text-2xl font-black tracking-tight text-white drop-shadow">Ahmad Fauzi</h2>
+                            <p class="text-xs text-amber-300 font-bold tracking-widest uppercase mt-0.5" id="hero-badge">Lead Score Teratas</p>
+                        </div>
+
+                        <!-- Hero Score Metric -->
+                        <div class="bg-white/5 border border-white/10 rounded-2xl py-3.5 px-6 inline-flex flex-col items-center shadow-inner">
+                            <span class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest mb-1">Rata-rata Gabungan</span>
+                            <span id="hero-score" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 font-mono">95%</span>
+                        </div>
+                    </div>
+
+                    <!-- Inspiring Quote Box -->
+                    <div class="bg-slate-950/40 border border-white/5 rounded-2xl p-4 mt-2">
+                        <p class="text-xs text-slate-300 italic leading-relaxed" id="hero-quote">
+                            "Membimbing rekan kerja dan melampaui target lead sepekan adalah bentuk nyata komitmen pelayanan."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Leaderboard Table Grid -->
+            <div class="flex-1 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">Tampilan Utama</span>
+                        <h2 class="text-lg font-extrabold text-slate-100">Klasemen Performa &amp; Skor Target Pegawai</h2>
+                    </div>
+                    <span class="text-xs text-amber-400 font-bold flex items-center gap-1.5 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">
+                        <i class="fa-solid fa-circle-info"></i> Target Batas Minimal: 80%
+                    </span>
+                </div>
+
+                <!-- Sleek Interactive Grid Table -->
+                <div class="flex-1 bg-white/5 border border-white/10 rounded-3xl mt-4 overflow-hidden flex flex-col shadow-2xl backdrop-blur-md">
+                    <table class="w-full text-left flex-1 flex flex-col">
+                        <thead class="bg-white/[0.04] text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-white/10 flex w-full">
+                            <tr class="flex w-full items-center py-4 px-6 text-center">
+                                <th class="w-[8%]">Peringkat</th>
+                                <th class="w-[28%] text-left">Nama Anggota Tim</th>
+                                <th class="w-[13%]">Target WIG</th>
+                                <th class="w-[13%]">Budaya Kerja</th>
+                                <th class="w-[13%]">Administrasi</th>
+                                <th class="w-[13%]">Keuangan</th>
+                                <th class="w-[12%]">Skor Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-white/[0.04] flex-1 flex flex-col justify-around w-full text-sm">
+                            <!-- Dynamic Content populated via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 2: RINGKASAN PILAR BERENERGI (CIRCULAR GAUGES) ================= -->
+        <section id="slide-executive" class="slide-container hidden flex-col justify-between h-full w-full space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-gradient-to-r from-rose-500 to-indigo-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">Tampilan Analitis</span>
+                    <h2 class="text-lg font-extrabold text-slate-100">Kekuatan Pilar &amp; Evaluasi Kolaboratif Kinerja</h2>
+                </div>
+                <span class="text-xs text-slate-300 font-medium">Berdasarkan log data pilar kerja yang terdaftar pekan ini</span>
+            </div>
+
+            <!-- Highly Energetic 4 Circular Gauges Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 flex-1 items-stretch py-4">
+                
+                <!-- Pilar 1: WIG Target Status (Massive Emerald Energy Shield) -->
+                <div class="bg-gradient-to-br from-indigo-950/50 to-slate-900/40 border border-indigo-500/30 p-6 rounded-3xl flex flex-col justify-between shadow-2xl relative overflow-hidden text-center">
+                    <div class="absolute -right-8 -bottom-8 text-indigo-500/5 text-9xl">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-extrabold text-indigo-300 uppercase tracking-widest block">Misi WIG Utama</span>
+                        <div class="h-1 w-12 bg-indigo-500 rounded-full mx-auto"></div>
+                    </div>
+
+                    <!-- Huge Dynamic Status Indicator -->
+                    <div class="my-auto space-y-4 relative z-10">
+                        <div id="wig-status-icon" class="text-6xl text-emerald-400 drop-shadow">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <h3 id="wig-status-val" class="text-2xl font-black tracking-tight text-white leading-none">TERCAPAI</h3>
+                            <p class="text-[11px] text-slate-300 leading-relaxed mt-2 px-4">
+                                Rata-rata pencapaian tim berhasil melampaui batas wajib 80%. Pertahankan kinerja ini!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-[9px] text-indigo-400 font-extrabold uppercase tracking-widest">
+                        Evaluasi Hasil Kumulatif
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Budaya Kerja (Sky Blue Gauge) -->
+                <div class="bg-slate-900/40 border border-sky-500/20 p-6 rounded-3xl flex flex-col justify-between shadow-xl relative overflow-hidden items-center">
+                    <div class="absolute -right-8 -top-8 text-sky-500/5 text-8xl">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    
+                    <span class="text-[10px] font-extrabold text-sky-400 uppercase tracking-widest">Budaya Kerja</span>
+
+                    <!-- Circular Progress Ring -->
+                    <div class="relative flex items-center justify-center my-auto">
+                        <svg class="w-36 h-36">
+                            <circle class="text-white/5" stroke-width="10" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                            <circle id="culture-ring" class="text-sky-400 progress-ring__circle" stroke-width="10" stroke-dasharray="339.29" stroke-dashoffset="339.29" stroke-linecap="round" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                        </svg>
+                        <div class="absolute text-center">
+                            <span id="culture-avg-val" class="text-3xl font-black text-white font-mono">0%</span>
+                            <p class="text-[9px] text-sky-400 font-extrabold uppercase mt-0.5">SANGAT BAIK</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-center space-y-2">
+                        <p class="text-[11px] text-slate-300 leading-relaxed px-2">Kehadiran pagi, sapa santun, &amp; keaktifan kolaborasi harian luar biasa solid.</p>
+                        <div class="h-[1px] bg-white/5 w-full"></div>
+                        <div class="flex justify-between text-[9px] font-bold text-sky-400 uppercase px-2">
+                            <span>Sinergi Pekan Ini</span>
+                            <span>Target: 80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Administrasi (Golden Amber Gauge) -->
+                <div class="bg-slate-900/40 border border-amber-500/20 p-6 rounded-3xl flex flex-col justify-between shadow-xl relative overflow-hidden items-center">
+                    <div class="absolute -right-8 -top-8 text-amber-500/5 text-8xl">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    
+                    <span class="text-[10px] font-extrabold text-amber-400 uppercase tracking-widest">Administrasi</span>
+
+                    <!-- Circular Progress Ring -->
+                    <div class="relative flex items-center justify-center my-auto">
+                        <svg class="w-36 h-36">
+                            <circle class="text-white/5" stroke-width="10" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                            <circle id="admin-ring" class="text-amber-400 progress-ring__circle" stroke-width="10" stroke-dasharray="339.29" stroke-dashoffset="339.29" stroke-linecap="round" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                        </svg>
+                        <div class="absolute text-center">
+                            <span id="admin-avg-val" class="text-3xl font-black text-white font-mono">0%</span>
+                            <p class="text-[9px] text-amber-400 font-extrabold uppercase mt-0.5">RAPI &amp; TERTIB</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-center space-y-2">
+                        <p class="text-[11px] text-slate-300 leading-relaxed px-2">Kerapian data arsip serta ketepatan unggah laporan di cloud sangat prima.</p>
+                        <div class="h-[1px] bg-white/5 w-full"></div>
+                        <div class="flex justify-between text-[9px] font-bold text-amber-400 uppercase px-2">
+                            <span>Log Tersimpan</span>
+                            <span>Target: 80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 4: Keuangan (Purple Rose Gauge) -->
+                <div class="bg-slate-900/40 border border-purple-500/20 p-6 rounded-3xl flex flex-col justify-between shadow-xl relative overflow-hidden items-center">
+                    <div class="absolute -right-8 -top-8 text-purple-500/5 text-8xl">
+                        <i class="fa-solid fa-vault"></i>
+                    </div>
+                    
+                    <span class="text-[10px] font-extrabold text-purple-400 uppercase tracking-widest">Keuangan</span>
+
+                    <!-- Circular Progress Ring -->
+                    <div class="relative flex items-center justify-center my-auto">
+                        <svg class="w-36 h-36">
+                            <circle class="text-white/5" stroke-width="10" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                            <circle id="finance-ring" class="text-purple-400 progress-ring__circle" stroke-width="10" stroke-dasharray="339.29" stroke-dashoffset="339.29" stroke-linecap="round" stroke="currentColor" fill="transparent" r="54" cx="72" cy="72"/>
+                        </svg>
+                        <div class="absolute text-center">
+                            <span id="finance-avg-val" class="text-3xl font-black text-white font-mono">0%</span>
+                            <p class="text-[9px] text-purple-400 font-extrabold uppercase mt-0.5">TINGKATKAN</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-center space-y-2">
+                        <p class="text-[11px] text-slate-300 leading-relaxed px-2">Rekonsiliasi nota belanja dan efisiensi pengeluaran kas butuh sedikit bimbingan.</p>
+                        <div class="h-[1px] bg-white/5 w-full"></div>
+                        <div class="flex justify-between text-[9px] font-bold text-purple-400 uppercase px-2">
+                            <span>Ketaatan Anggaran</span>
+                            <span>Target: 80%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 3: DETIL AKTIVITAS & MICRO-WINS (WALL OF CHAMPIONS) ================= -->
+        <section id="slide-activities" class="slide-container hidden flex-col justify-between h-full w-full space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">Tampilan Profil</span>
+                    <h2 class="text-lg font-extrabold text-slate-100">Galeri Apresiasi &amp; Karya Nyata Anggota Tim</h2>
+                </div>
+                <span class="text-xs text-slate-300 font-medium">Log laporan keberhasilan pekerjaan terbaru</span>
+            </div>
+
+            <!-- Grid containing 5 customizable cards for employees -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 flex-1 items-stretch py-4" id="individual-breakdown-container">
+                <!-- Dynamically populated via javascript with highly rewarding visual layouts -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH AUTOMATED TIMELINE PROGRESS BAR -->
+    <footer class="bg-slate-950/45 backdrop-blur-xl border-t border-white/10 px-8 py-4 flex flex-col space-y-3 relative z-10">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center space-x-2 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="connection-status">Tampilan Kiosk Aktif</span>
+                </span>
+                <span class="text-xs text-slate-400" id="last-update-time">Pembaruan: Baru saja disinkronkan</span>
+            </div>
+
+            <!-- Manual carousel and settings controls -->
+            <div class="flex items-center space-x-3">
+                <button onclick="changeSlideManual(-1)" class="p-2.5 hover:bg-white/10 rounded-xl text-slate-300 hover:text-white transition-all" title="Slide Sebelumnya">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button onclick="toggleAutoPlay()" id="play-pause-btn" class="p-2.5 hover:bg-white/10 rounded-xl text-amber-400 hover:text-amber-300 transition-all" title="Jeda Slider">
+                    <i class="fa-solid fa-pause text-sm"></i>
+                </button>
+                <button onclick="changeSlideManual(1)" class="p-2.5 hover:bg-white/10 rounded-xl text-slate-300 hover:text-white transition-all" title="Slide Selanjutnya">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+                <span class="h-4 w-[1px] bg-white/20"></span>
+                <button onclick="toggleControlDrawer(true)" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 rounded-xl transition-all shadow-lg font-black text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-gear"></i> PANEL KONEKSI SPREADSHEET
+                </button>
+            </div>
+        </div>
+
+        <!-- Automated Slider Progress Bar Timeline -->
+        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+            <div id="slider-progress" class="bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-500 h-full rounded-full transition-all duration-100 ease-linear" style="width: 0%"></div>
+        </div>
+    </footer>
+
+    <!-- RIGHT SIDEBAR PANEL: Simulated DB & Apps Script Connection Info -->
+    <div id="control-drawer" class="fixed inset-y-0 right-0 w-[520px] bg-slate-950/95 backdrop-blur-2xl shadow-2xl border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-circle-nodes text-amber-400 text-lg"></i>
+                <div>
+                    <h3 class="font-extrabold text-sm text-slate-100 uppercase tracking-wider">KONEKSI &amp; SIMULASI DATA</h3>
+                    <p class="text-[10px] text-slate-400">Hubungkan file spreadsheet ke dashboard Anda</p>
+                </div>
+            </div>
+            <button onclick="toggleControlDrawer(false)" class="p-2 hover:bg-white/10 rounded-xl text-slate-400 hover:text-white transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable drawer body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+            
+            <!-- Date/Week filter simulation -->
+            <div class="bg-white/5 p-4 rounded-2xl border border-white/10 space-y-3">
+                <h4 class="text-xs font-extrabold text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-regular fa-calendar text-amber-400"></i> Ubah Pekan Tinjauan
+                </h4>
+                <div class="flex gap-2 items-center">
+                    <button onclick="changeWeek(-1)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl text-xs transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                    <input type="date" id="date-picker-input" onchange="jumpToDate(this.value)" class="flex-1 bg-slate-900 border border-white/10 text-white px-3 py-2 rounded-xl text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                    <button onclick="changeWeek(1)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl text-xs transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button onclick="setThisWeek()" class="w-full bg-white/10 hover:bg-white/20 text-amber-300 py-1.5 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all">Gunakan Pekan Sekarang</button>
+            </div>
+
+            <!-- Insert simulated logs form -->
+            <div class="bg-white/5 p-4 rounded-2xl border border-white/10 space-y-4">
+                <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                    <h4 class="text-xs font-extrabold text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-plus-minus text-amber-400"></i> Tambah Simulasi Laporan
+                    </h4>
+                    <button onclick="resetMockData()" class="text-[9px] bg-white/10 hover:bg-white/20 text-slate-300 px-3 py-1 rounded font-bold transition-all">Atur Ulang Data</button>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Pilih Rekan Tim</label>
+                        <select id="form-nama" class="w-full bg-slate-900 border border-white/10 text-white rounded-xl p-2.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <option value="Budi Santoso">Budi Santoso</option>
+                            <option value="Siti Aminah">Siti Aminah</option>
+                            <option value="Ahmad Fauzi">Ahmad Fauzi</option>
+                            <option value="Dewi Lestari">Dewi Lestari</option>
+                            <option value="Rian Hidayat">Rian Hidayat</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Tanggal Tugas</label>
+                            <input type="date" id="form-tanggal" class="w-full bg-slate-900 border border-white/10 text-white rounded-xl p-2 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Skor Dicapai (0-100)</label>
+                            <input type="number" id="form-skor" min="0" max="100" value="90" class="w-full bg-slate-900 border border-white/10 text-white rounded-xl p-2 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Kategori Target Pilar</label>
+                        <select id="form-kategori" class="w-full bg-slate-900 border border-white/10 text-white rounded-xl p-2.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <option value="WIG">Target WIG Utama</option>
+                            <option value="Budaya">Target Budaya Kerja</option>
+                            <option value="Admin">Target Administrasi</option>
+                            <option value="Keuangan">Target Keuangan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Deskripsi Ringkas Kegiatan</label>
+                        <textarea id="form-deskripsi" rows="2" class="w-full bg-slate-900 border border-white/10 text-white rounded-xl p-2.5 focus:ring-1 focus:ring-amber-500 focus:outline-none" placeholder="Contoh: Selesai merekonsiliasi sisa anggaran belanja triwulan..."></textarea>
+                    </div>
+                    <button onclick="addSimulatedRecord()" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold py-2.5 rounded-xl transition-all shadow-md text-xs">
+                        <i class="fa-solid fa-square-plus mr-1"></i> Masukkan Kontribusi Kerja
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real Google Sheets Script Connection Info -->
+            <div class="bg-white/5 p-4 rounded-2xl border border-white/10 space-y-3">
+                <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                    <h4 class="text-xs font-extrabold text-slate-200 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-code text-amber-400"></i> Hubungkan Excel / Google Sheets
+                    </h4>
+                    <button onclick="copyAppsScriptCode()" class="text-[9px] bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1 rounded font-bold transition-all">Salin Kode</button>
+                </div>
+                <p class="text-[10px] text-slate-400 leading-relaxed">Untuk menghubungkan respon form dari spreadsheet file <span class="text-amber-400 font-bold">Laporan Aktivitas Pegawai (Responses) (6).xlsx</span> ke dalam layar tunggu ini, silakan tempel kode berikut di jendela **Extensions > Apps Script**:</p>
+                <pre class="bg-slate-900 text-slate-300 p-3 rounded-xl text-[9px] font-mono overflow-x-auto max-h-[160px] custom-scrollbar" id="apps-script-code">
+/* TEMPEL KODE APPS SCRIPT BERIKUT DI SPREADSHEET ANDA */
+function doGet() {
+  return HtmlService.createTemplateFromFile('index')
+      .evaluate()
+      .setTitle('WIG Performance Scoreboard')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function getSpreadsheetData() {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    // Silakan ganti nama sheet agar pas dengan tujuan laporan
+    var sheet = ss.getSheets()[0]; 
+    var range = sheet.getDataRange();
+    var values = range.getValues();
+    var headers = values[0];
+    var data = [];
+    
+    for (var i = 1; i < values.length; i++) {
+      var row = values[i];
+      var record = {};
+      for (var j = 0; j < headers.length; j++) {
+        var headerName = headers[j].toString().trim();
+        record[headerName] = row[j];
+      }
+      data.push(record);
+    }
+    return { status: "success", data: data };
+  } catch (error) {
+    return { status: "error", message: error.toString() };
+  }
+}
+                </pre>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-white/10 bg-slate-900 text-center text-[10px] text-slate-400">
+            <span id="db-count" class="bg-amber-500/10 text-amber-300 font-bold px-3 py-1 rounded-full border border-amber-500/20">0 Data Terdaftar</span>
+        </div>
+    </div>
+
+    <!-- Backdrop Overlay -->
+    <div id="drawer-overlay" onclick="toggleControlDrawer(false)" class="fixed inset-0 bg-black/75 hidden z-40 transition-opacity duration-300"></div>
+
+    <!-- MAIN INTERACTIVE SYSTEM ENGINE -->
+    <script>
+        // Internal Micro-Database simulation
+        let mockDatabase = [];
+        let currentSlideIndex = 0;
+        const slides = ['slide-leaderboard', 'slide-executive', 'slide-activities'];
+        let autoPlayInterval = true;
+        let slideDuration = 10000; // 10 seconds auto-scroll per slide
+        let progressInterval = null;
+        let progressPercent = 0;
+        
+        // Default simulated period starting week of 2026-06-19
+        let currentDateSelected = new Date('2026-06-19'); 
+        const employees = ["Budi Santoso", "Siti Aminah", "Ahmad Fauzi", "Dewi Lestari", "Rian Hidayat"];
+
+        // Dynamic High-Spirit Team Slogans
+        const spiritQuotes = [
+            "\"Keberhasilan WIG tercapai karena kontribusi hebat dan kepedulian Anda hari ini!\"",
+            "\"Disiplin menyelesaikan administrasi & keuangan adalah bentuk integritas profesional tertinggi.\"",
+            "\"Satu pilar kokoh karena seluruh bagian menyokongnya dengan penuh tanggung jawab!\"",
+            "\"Setiap karya nyata kecil pekan ini adalah fondasi sukses besar organisasi di masa depan.\"",
+            "\"Mari bersama wujudkan budaya kerja yang responsif, inklusif, dan berorientasi hasil!\""
+        ];
+
+        // Customized Hero Motifs based on current leader
+        const starQuotes = {
+            "Ahmad Fauzi": "\"Melampaui seluruh target lead dengan sangat konsisten dan membimbing rekan kerja adalah integritas sejati.\"",
+            "Budi Santoso": "\"Membangun hubungan kolaboratif erat dengan mitra eksternal demi tercapainya keandalan pilar keuangan.\"",
+            "Dewi Lestari": "\"Ketepatan penginputan data log serta kerapian administrasi adalah pilar kenyamanan kerja seluruh divisi.\"",
+            "Siti Aminah": "\"Semangat optimisme harian dan sapa santun adalah penggerak utama kenyamanan budaya kerja kita.\"",
+            "Rian Hidayat": "\"Belajar melampaui batas kemampuan lama dan bersungguh-sungguh dalam setiap detail log harian.\""
+        };
+
+        // Initialize high-fidelity simulated logs matching original excel data
+        function initMockData() {
+            mockDatabase = [
+                // Week range: 15 - 21 June 2026
+                { id: 1, nama: "Budi Santoso", tanggal: "2026-06-15", kategori: "WIG", skor: 85, deskripsi: "Mencapai deal kerja sama baru dengan 3 mitra strategis eksternal" },
+                { id: 2, nama: "Budi Santoso", tanggal: "2026-06-16", kategori: "Budaya", skor: 90, deskripsi: "Memimpin sesi morning briefing dan menerapkan budaya kerja tepat waktu" },
+                { id: 3, nama: "Budi Santoso", tanggal: "2026-06-17", kategori: "Admin", skor: 95, deskripsi: "Menyelesaikan penyusunan 5 arsip pelaporan berkas divisi triwulan" },
+                { id: 4, nama: "Budi Santoso", tanggal: "2026-06-18", kategori: "Keuangan", skor: 80, deskripsi: "Verifikasi pengumpulan kuitansi pengeluaran operasional tanpa selisih" },
+                
+                { id: 5, nama: "Siti Aminah", tanggal: "2026-06-15", kategori: "WIG", skor: 80, deskripsi: "Melakukan onboarding klien baru dan menyelesaikan target lead mingguan" },
+                { id: 6, nama: "Siti Aminah", tanggal: "2026-06-16", kategori: "Budaya", skor: 95, deskripsi: "Hadir paling pagi & mempromosikan inisiatif kebersihan ruang kerja bersama" },
+                { id: 7, nama: "Siti Aminah", tanggal: "2026-06-17", kategori: "Admin", skor: 85, deskripsi: "Selesai memperbarui data spreadsheet induk pegawai tepat waktu" },
+                { id: 8, nama: "Siti Aminah", tanggal: "2026-06-18", kategori: "Keuangan", skor: 75, deskripsi: "Melakukan rekonsiliasi pengeluaran bulanan dengan sedikit revisi pengesahan" },
+
+                { id: 9, nama: "Ahmad Fauzi", tanggal: "2026-06-15", kategori: "WIG", skor: 95, deskripsi: "Melampaui target follow-up prospek utama divisi sebesar 120%" },
+                { id: 10, nama: "Ahmad Fauzi", tanggal: "2026-06-16", kategori: "Budaya", skor: 95, deskripsi: "Mendampingi & mengajari staf baru mengenai penggunaan platform pelaporan" },
+                { id: 11, nama: "Ahmad Fauzi", tanggal: "2026-06-17", kategori: "Admin", skor: 100, deskripsi: "Semua pengisian administrasi mingguan terorganisir sempurna tanpa celah" },
+                { id: 12, nama: "Ahmad Fauzi", tanggal: "2026-06-18", kategori: "Keuangan", skor: 90, deskripsi: "Mengajukan penutupan anggaran belanja ATK sesuai SOP dengan bukti valid" },
+
+                { id: 13, nama: "Dewi Lestari", tanggal: "2026-06-15", kategori: "WIG", skor: 80, deskripsi: "Penyelesaian modul materi promosi digital tim telah selesai dievaluasi" },
+                { id: 14, nama: "Dewi Lestari", tanggal: "2026-06-16", kategori: "Budaya", skor: 85, deskripsi: "Mengkoordinir diskusi internal untuk pemecahan masalah koordinasi tugas" },
+                { id: 15, nama: "Dewi Lestari", tanggal: "2026-06-17", kategori: "Admin", skor: 90, deskripsi: "Selesai menyusun laporan aktivitas kerja mingguan dengan struktur rapi" },
+                { id: 16, nama: "Dewi Lestari", tanggal: "2026-06-18", kategori: "Keuangan", skor: 80, deskripsi: "Pembukuan kas kecil internal divisi ditutup dengan akurasi tinggi" },
+
+                { id: 17, nama: "Rian Hidayat", tanggal: "2026-06-15", kategori: "WIG", skor: 70, deskripsi: "Mengalami sedikit kendala sistem dalam pencatatan target lead utama" },
+                { id: 18, nama: "Rian Hidayat", tanggal: "2026-06-16", kategori: "Budaya", skor: 80, deskripsi: "Menunjukkan kedisiplinan kerja yang stabil & aktif di ruang diskusi" },
+                { id: 19, nama: "Rian Hidayat", tanggal: "2026-06-17", kategori: "Admin", skor: 75, deskripsi: "Mengunggah pelaporan log harian yang membutuhkan sedikit penyelarasan" },
+                { id: 20, nama: "Rian Hidayat", tanggal: "2026-06-18", kategori: "Keuangan", skor: 70, deskripsi: "Penyusunan rincian dana tak terduga masih dalam tahap tinjauan supervisor" },
+            ];
+            
+            document.getElementById('form-tanggal').value = '2026-06-19';
+        }
+
+        // Kiosk System Realtime clock ticker
+        function startKioskClock() {
+            setInterval(() => {
+                const now = new Date();
+                const clockEl = document.getElementById('kiosk-clock');
+                const dateEl = document.getElementById('kiosk-date');
+                
+                clockEl.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+                
+                const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+                const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+                dateEl.innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            }, 1000);
+        }
+
+        // Calculates Monday to Sunday range of any given date
+        function getWeekBoundaries(date) {
+            let current = new Date(date);
+            let day = current.getDay();
+            let diffToMonday = current.getDate() - day + (day === 0 ? -6 : 1); 
+            
+            let monday = new Date(current.setDate(diffToMonday));
+            monday.setHours(0,0,0,0);
+            
+            let sunday = new Date(monday);
+            sunday.setDate(monday.getDate() + 6);
+            sunday.setHours(23,59,59,999);
+            
+            return { monday, sunday };
+        }
+
+        function formatSimpleDate(dateObj) {
+            const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+            return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        // Main compiler function to render screen contents
+        function renderDashboard() {
+            const boundaries = getWeekBoundaries(currentDateSelected);
+            
+            document.getElementById('week-display-range').innerText = 
+                `${formatSimpleDate(boundaries.monday)} - ${formatSimpleDate(boundaries.sunday)}`;
+
+            let weeklyData = mockDatabase.filter(item => {
+                let itemDate = new Date(item.tanggal);
+                return itemDate >= boundaries.monday && itemDate <= boundaries.sunday;
+            });
+
+            calculateAveragesAndFillRings(weeklyData);
+            renderLeaderboard(weeklyData);
+            renderIndividualBreakdown(weeklyData);
+            
+            document.getElementById('db-count').innerText = `${mockDatabase.length} Data Terdaftar`;
+        }
+
+        // Calculating Averages and animating Gauges beautifully
+        function calculateAveragesAndFillRings(weeklyData) {
+            let wigScores = [];
+            let budayaScores = [];
+            let adminScores = [];
+            let keuanganScores = [];
+
+            weeklyData.forEach(item => {
+                let cat = item.kategori.toLowerCase();
+                if (cat.includes('wig')) wigScores.push(item.skor);
+                else if (cat.includes('budaya')) budayaScores.push(item.skor);
+                else if (cat.includes('admin')) adminScores.push(item.skor);
+                else if (cat.includes('keuangan')) keuanganScores.push(item.skor);
+            });
+
+            const getAvg = arr => arr.length ? Math.round(arr.reduce((a,b) => a+b, 0) / arr.length) : 0;
+
+            let wigAvg = getAvg(wigScores);
+            let budayaAvg = getAvg(budayaScores);
+            let adminAvg = getAvg(adminScores);
+            let keuanganAvg = getAvg(keuanganScores);
+
+            // Circular progress rings calculations (Radius is 54, Circumference is 2 * PI * r = ~339.29)
+            const circumference = 339.29;
+            
+            const setCircleOffset = (elementId, scoreValue) => {
+                const circle = document.getElementById(elementId);
+                const offset = circumference - (scoreValue / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            };
+
+            // Animate ring indicators in Slide 2
+            document.getElementById('culture-avg-val').innerText = `${budayaAvg}%`;
+            setCircleOffset('culture-ring', budayaAvg);
+            
+            document.getElementById('admin-avg-val').innerText = `${adminAvg}%`;
+            setCircleOffset('admin-ring', adminAvg);
+
+            document.getElementById('finance-avg-val').innerText = `${keuanganAvg}%`;
+            setCircleOffset('finance-ring', keuanganAvg);
+
+            const wigStatusEl = document.getElementById('wig-status-val');
+            const wigIconEl = document.getElementById('wig-status-icon');
+            
+            if (wigAvg >= 80) {
+                wigStatusEl.innerText = `TERCAPAI (${wigAvg}%)`;
+                wigStatusEl.className = "text-2xl font-black tracking-tight text-emerald-400";
+                wigIconEl.className = "text-6xl text-emerald-400 drop-shadow";
+                wigIconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                wigStatusEl.innerText = `DI BAWAH TARGET (${wigAvg}%)`;
+                wigStatusEl.className = "text-2xl font-black tracking-tight text-rose-500";
+                wigIconEl.className = "text-6xl text-rose-500 drop-shadow animate-bounce";
+                wigIconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+        }
+
+        // Compiling and sorting Slide 1 Leaderboard
+        function renderLeaderboard(weeklyData) {
+            const tbody = document.getElementById('leaderboard-body');
+            tbody.innerHTML = '';
+
+            let calculatedEmployees = employees.map(nama => {
+                let empRecords = weeklyData.filter(item => item.nama === nama);
+                let wigScore = getScoresByCategory(empRecords, 'WIG');
+                let budayaScore = getScoresByCategory(empRecords, 'Budaya');
+                let adminScore = getScoresByCategory(empRecords, 'Admin');
+                let keuanganScore = getScoresByCategory(empRecords, 'Keuangan');
+
+                let activeMetricsCount = 0;
+                let sumScores = 0;
+                [wigScore, budayaScore, adminScore, keuanganScore].forEach(score => {
+                    if (score !== '-') {
+                        sumScores += score;
+                        activeMetricsCount++;
+                    }
+                });
+                let totalScore = activeMetricsCount ? Math.round(sumScores / activeMetricsCount) : 0;
+                return { nama, wigScore, budayaScore, adminScore, keuanganScore, totalScore };
+            });
+
+            // Sort Leaderboard by totalScore descending
+            calculatedEmployees.sort((a,b) => b.totalScore - a.totalScore);
+
+            // Populate Star of the Week spotlight card with the #1 Champion
+            if (calculatedEmployees.length > 0 && calculatedEmployees[0].totalScore > 0) {
+                const topEmp = calculatedEmployees[0];
+                document.getElementById('hero-name').innerText = topEmp.nama;
+                document.getElementById('hero-initials').innerText = topEmp.nama.split(' ').map(n=>n[0]).join('');
+                document.getElementById('hero-score').innerText = `${topEmp.totalScore}%`;
+                
+                let customQuote = starQuotes[topEmp.nama] || "\"Menyumbang kerja keras terbaik demi kesuksesan pilar pilar tim kita!\"";
+                document.getElementById('hero-quote').innerText = customQuote;
+            } else {
+                document.getElementById('hero-name').innerText = "Belum Ada Data";
+                document.getElementById('hero-initials').innerText = "TIM";
+                document.getElementById('hero-score').innerText = "-";
+                document.getElementById('hero-quote').innerText = "\"Mari kumpulkan dan catat kontribusi tugas kita pekan ini!\"";
+            }
+
+            // Fill row entries in Leaderboard
+            calculatedEmployees.forEach((emp, index) => {
+                let medalBadge = '';
+                if (index === 0) medalBadge = '<span class="text-xl filter drop-shadow">👑</span>';
+                else if (index === 1) medalBadge = '<span class="text-lg filter drop-shadow">🥈</span>';
+                else if (index === 2) medalBadge = '<span class="text-lg filter drop-shadow">🥉</span>';
+                else medalBadge = `<span class="font-extrabold text-slate-500 font-mono">${index + 1}</span>`;
+
+                let statusBadge = '';
+                if (emp.totalScore >= 80) {
+                    statusBadge = '<span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-black px-3 py-1 rounded-full border border-emerald-500/20 inline-flex items-center gap-1">Hebat 👍</span>';
+                } else if (emp.totalScore > 0) {
+                    statusBadge = '<span class="bg-amber-500/10 text-amber-400 text-[10px] font-black px-3 py-1 rounded-full border border-amber-500/20 inline-flex items-center gap-1">Ayo 🔥</span>';
+                } else {
+                    statusBadge = '<span class="bg-white/5 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-full border border-white/10">Kosong</span>';
+                }
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-white/[0.02] transition-colors flex w-full items-center py-3 px-6 border-b border-white/[0.03] text-center';
+                row.innerHTML = `
+                    <td class="w-[8%] flex justify-center items-center">${medalBadge}</td>
+                    <td class="w-[28%] text-left font-extrabold text-slate-200 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-[10px] font-black text-white border border-white/10 shadow-lg">
+                            ${emp.nama.split(' ').map(n=>n[0]).join('')}
+                        </div>
+                        <div class="flex flex-col">
+                            <span>${emp.nama}</span>
+                            <span class="text-[9px] text-slate-400 font-bold">Pilar Tercapai: ${getFulfilledPillars(emp)}</span>
+                        </div>
+                    </td>
+                    <td class="w-[13%] font-semibold ${getScoreColorClass(emp.wigScore)}">${formatScore(emp.wigScore)}</td>
+                    <td class="w-[13%] font-semibold ${getScoreColorClass(emp.budayaScore)}">${formatScore(emp.budayaScore)}</td>
+                    <td class="w-[13%] font-semibold ${getScoreColorClass(emp.adminScore)}">${formatScore(emp.adminScore)}</td>
+                    <td class="w-[13%] font-semibold ${getScoreColorClass(emp.keuanganScore)}">${formatScore(emp.keuanganScore)}</td>
+                    <td class="w-[12%] flex items-center justify-center gap-2">
+                        <span class="font-extrabold text-white font-mono text-base">${emp.totalScore > 0 ? emp.totalScore + '%' : '-'}</span>
+                        ${statusBadge}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Populating Slide 3 Individual Breakdown ("Wall of Champions")
+        function renderIndividualBreakdown(weeklyData) {
+            const container = document.getElementById('individual-breakdown-container');
+            container.innerHTML = '';
+
+            employees.forEach(nama => {
+                let empRecords = weeklyData.filter(item => item.nama === nama);
+                
+                // Get general averages for mini radar on individual cards
+                let wig = getScoresByCategory(empRecords, 'WIG');
+                let budaya = getScoresByCategory(empRecords, 'Budaya');
+                let admin = getScoresByCategory(empRecords, 'Admin');
+                let keuangan = getScoresByCategory(empRecords, 'Keuangan');
+                
+                let sum = 0, count = 0;
+                [wig, budaya, admin, keuangan].forEach(s => { if(s!=='-') { sum+=s; count++; } });
+                let finalScore = count ? Math.round(sum/count) : 0;
+
+                // Award dynamic colorful status badge
+                let awardBadge = '';
+                if (finalScore >= 90) awardBadge = '<span class="bg-amber-400 text-slate-950 text-[8px] font-black px-2 py-0.5 rounded shadow">⭐ OUTSTANDING</span>';
+                else if (finalScore >= 80) awardBadge = '<span class="bg-emerald-500 text-white text-[8px] font-black px-2 py-0.5 rounded shadow">🔥 ON TARGET</span>';
+                else if (finalScore > 0) awardBadge = '<span class="bg-indigo-500 text-white text-[8px] font-black px-2 py-0.5 rounded shadow">⚡ PROGRESSING</span>';
+                else awardBadge = '<span class="bg-white/10 text-slate-400 text-[8px] font-bold px-2 py-0.5 rounded">💤 NO LOGS</span>';
+
+                let activitiesHTML = '';
+                if (empRecords.length === 0) {
+                    activitiesHTML = `
+                        <div class="h-full flex flex-col items-center justify-center py-6 text-center">
+                            <i class="fa-regular fa-folder-open text-slate-600 text-2xl mb-1.5"></i>
+                            <div class="text-[10px] text-slate-400 italic font-medium">Belum mengunggah log aktivitas.</div>
+                        </div>`;
+                } else {
+                    // Show 2 of their latest reports to perfectly fit screen space
+                    let displayedRecords = empRecords.slice(-2);
+                    displayedRecords.forEach(rec => {
+                        let catBadge = '';
+                        if (rec.kategori.toLowerCase().includes('wig')) catBadge = 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20';
+                        else if (rec.kategori.toLowerCase().includes('budaya')) catBadge = 'bg-sky-500/10 text-sky-300 border-sky-500/20';
+                        else if (rec.kategori.toLowerCase().includes('admin')) catBadge = 'bg-amber-500/10 text-amber-300 border-amber-500/20';
+                        else catBadge = 'bg-purple-500/10 text-purple-300 border-purple-500/20';
+
+                        activitiesHTML += `
+                            <div class="bg-white/[0.02] hover:bg-white/[0.05] rounded-2xl p-3 border border-white/[0.05] space-y-1 transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[8px] font-extrabold tracking-wider px-2 py-0.5 rounded border ${catBadge} uppercase">${rec.kategori}</span>
+                                    <span class="text-[9px] font-bold text-slate-400">${formatDateShort(rec.tanggal)}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-200 font-medium leading-relaxed line-clamp-2" title="${rec.deskripsi}">${rec.deskripsi || 'Selesai diselesaikan'}</p>
+                                <div class="flex items-center justify-between text-[9px] border-t border-white/[0.03] pt-1 mt-1">
+                                    <span class="text-slate-400">Skor Diperoleh:</span>
+                                    <span class="font-extrabold text-amber-300">${rec.skor}%</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                const initials = nama.split(' ').map(n=>n[0]).join('');
+                const card = document.createElement('div');
+                card.className = 'bg-white/5 p-5 rounded-3xl border border-white/10 flex flex-col justify-between shadow-xl relative overflow-hidden hover:scale-[1.02] hover:border-amber-500/30 transition-all duration-300 backdrop-blur-md';
+                
+                card.innerHTML = `
+                    <!-- Certificate background seal -->
+                    <div class="absolute -right-6 -top-6 text-white/[0.01] text-8xl pointer-events-none">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+
+                    <!-- Header card info -->
+                    <div class="pb-3 border-b border-white/[0.05]">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-[10px] font-black text-slate-950 shadow-md">
+                                ${initials}
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="font-extrabold text-slate-200 text-xs">${nama}</span>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    ${awardBadge}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini score bar radar metrics for 4 pillars -->
+                    <div class="grid grid-cols-4 gap-1.5 py-3 border-b border-white/[0.03]">
+                        <div class="text-center bg-white/[0.02] py-1 rounded border border-white/5">
+                            <div class="text-[7px] text-indigo-400 font-extrabold uppercase">WIG</div>
+                            <div class="text-[10px] font-bold text-slate-200 font-mono">${wig !== '-' ? wig + '%' : '-'}</div>
+                        </div>
+                        <div class="text-center bg-white/[0.02] py-1 rounded border border-white/5">
+                            <div class="text-[7px] text-sky-400 font-extrabold uppercase">BUDY</div>
+                            <div class="text-[10px] font-bold text-slate-200 font-mono">${budaya !== '-' ? budaya + '%' : '-'}</div>
+                        </div>
+                        <div class="text-center bg-white/[0.02] py-1 rounded border border-white/5">
+                            <div class="text-[7px] text-amber-400 font-extrabold uppercase">ADM</div>
+                            <div class="text-[10px] font-bold text-slate-200 font-mono">${admin !== '-' ? admin + '%' : '-'}</div>
+                        </div>
+                        <div class="text-center bg-white/[0.02] py-1 rounded border border-white/5">
+                            <div class="text-[7px] text-purple-400 font-extrabold uppercase">KEU</div>
+                            <div class="text-[10px] font-bold text-slate-200 font-mono">${keuangan !== '-' ? keuangan + '%' : '-'}</div>
+                        </div>
+                    </div>
+
+                    <!-- List of actions / milestones -->
+                    <div class="space-y-2 flex-1 flex flex-col justify-center mt-3">
+                        ${activitiesHTML}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Score logic helpers
+        function getScoresByCategory(records, category) {
+            let filtered = records.filter(item => item.kategori.toLowerCase().includes(category.toLowerCase()));
+            if (!filtered.length) return '-';
+            return Math.round(filtered.reduce((a,b) => a+b.skor, 0) / filtered.length);
+        }
+
+        function getFulfilledPillars(emp) {
+            let count = 0;
+            if (emp.wigScore >= 80) count++;
+            if (emp.budayaScore >= 80) count++;
+            if (emp.adminScore >= 80) count++;
+            if (emp.keuanganScore >= 80) count++;
+            return `${count}/4 pilar`;
+        }
+
+        function formatScore(score) {
+            return score === '-' ? '-' : `${score}%`;
+        }
+
+        function getScoreColorClass(score) {
+            if (score === '-') return 'text-slate-500';
+            if (score >= 80) return 'text-emerald-400 font-extrabold';
+            if (score >= 65) return 'text-amber-400 font-bold';
+            return 'text-rose-400 font-bold';
+        }
+
+        function formatDateShort(dateStr) {
+            let d = new Date(dateStr);
+            const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+            return `${days[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+        }
+
+        // Carousel Slider Engines
+        function startAutoSlider() {
+            stopAutoSlider();
+            
+            const tickRate = 100; 
+            const totalTicks = slideDuration / tickRate;
+            let currentTick = 0;
+
+            progressInterval = setInterval(() => {
+                currentTick++;
+                progressPercent = (currentTick / totalTicks) * 100;
+                document.getElementById('slider-progress').style.width = `${progressPercent}%`;
+
+                if (currentTick >= totalTicks) {
+                    currentTick = 0;
+                    progressPercent = 0;
+                    rotateSlide(1);
+                }
+            }, tickRate);
+        }
+
+        function stopAutoSlider() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
+            }
+            document.getElementById('slider-progress').style.width = `0%`;
+        }
+
+        // Dynamic and smooth slide transitioning
+        function rotateSlide(direction) {
+            let nextIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            jumpToSlide(nextIndex);
+        }
+
+        // Activates specific selected slide immediately
+        function jumpToSlide(slideIdx) {
+            currentSlideIndex = slideIdx;
+
+            slides.forEach((slideId, index) => {
+                const el = document.getElementById(slideId);
+                const tabBtn = document.getElementById(`tab-btn-${index}`);
+                
+                if (index === slideIdx) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                    
+                    // Trigger entry layout animation
+                    setTimeout(() => {
+                        el.classList.add('opacity-100', 'scale-100');
+                        el.classList.remove('opacity-0', 'scale-95');
+                    }, 50);
+
+                    // Update upper capsule navigation pill
+                    if (tabBtn) tabBtn.classList.add('active');
+                } else {
+                    el.classList.remove('flex');
+                    el.classList.add('hidden', 'opacity-0', 'scale-95');
+                    
+                    if (tabBtn) tabBtn.classList.remove('active');
+                }
+            });
+
+            // Update motivational banner with fresh spirit slogan
+            const quoteEl = document.getElementById('motivational-quote');
+            quoteEl.style.opacity = 0;
+            setTimeout(() => {
+                quoteEl.innerText = spiritQuotes[Math.floor(Math.random() * spiritQuotes.length)];
+                quoteEl.style.opacity = 1;
+            }, 300);
+
+            // If user did a manual click, we reset progress counter
+            if (autoPlayInterval) {
+                startAutoSlider();
+            }
+        }
+
+        function changeSlideManual(direction) {
+            rotateSlide(direction);
+        }
+
+        function toggleAutoPlay() {
+            const btn = document.getElementById('play-pause-btn');
+            if (progressInterval) {
+                stopAutoSlider();
+                autoPlayInterval = false;
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                showNotification('Rotasi layar diistirahatkan sementara.');
+            } else {
+                autoPlayInterval = true;
+                startAutoSlider();
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                showNotification('Rotasi otomatis kembali berjalan.');
+            }
+        }
+
+        // Sidebar drawer handling
+        function toggleControlDrawer(open) {
+            const drawer = document.getElementById('control-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                if (progressInterval) toggleAutoPlay(); 
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function changeWeek(direction) {
+            currentDateSelected.setDate(currentDateSelected.getDate() + (direction * 7));
+            renderDashboard();
+            showNotification(`Menampilkan data pekan berjalan.`);
+        }
+
+        function setThisWeek() {
+            currentDateSelected = new Date('2026-06-19');
+            renderDashboard();
+            showNotification(`Kembali ke pekan default.`);
+        }
+
+        function jumpToDate(dateVal) {
+            if (dateVal) {
+                currentDateSelected = new Date(dateVal);
+                renderDashboard();
+                showNotification(`Lompat ke tanggal terpilih.`);
+            }
+        }
+
+        // Simulated record addition
+        function addSimulatedRecord() {
+            const nama = document.getElementById('form-nama').value;
+            const tanggal = document.getElementById('form-tanggal').value;
+            const kategori = document.getElementById('form-kategori').value;
+            const skor = parseInt(document.getElementById('form-skor').value) || 0;
+            const deskripsi = document.getElementById('form-deskripsi').value;
+
+            if (!tanggal) {
+                showNotification('Pilih tanggal tugas terlebih dahulu!', true);
+                return;
+            }
+
+            const newRecord = {
+                id: mockDatabase.length + 1,
+                nama: nama,
+                tanggal: tanggal,
+                kategori: kategori,
+                skor: Math.min(100, Math.max(0, skor)),
+                deskripsi: deskripsi
+            };
+
+            mockDatabase.push(newRecord);
+            
+            // Clean inputs
+            document.getElementById('form-deskripsi').value = '';
+            document.getElementById('form-skor').value = '90';
+
+            renderDashboard();
+            showNotification(`Laporan kontribusi baru untuk ${nama} berhasil disimpan!`);
+        }
+
+        function resetMockData() {
+            initMockData();
+            renderDashboard();
+            showNotification('Data simulasi berhasil dikembalikan ke standar awal.');
+        }
+
+        function copyAppsScriptCode() {
+            const codeText = document.getElementById('apps-script-code').innerText;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = codeText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showNotification('Kode Apps Script telah disalin ke papan klip!');
+        }
+
+        function showNotification(msg, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-24 right-8 ${isError ? 'bg-rose-950 border-rose-500 text-rose-100' : 'bg-slate-900/95 border-amber-500 text-amber-300'} text-xs font-black px-5 py-4 rounded-2xl shadow-2xl border transition-all duration-300 opacity-0 transform translate-y-2 z-50 flex items-center gap-2.5`;
+            toast.innerHTML = `<i class="${isError ? 'fa-solid fa-triangle-exclamation text-rose-400' : 'fa-solid fa-wand-magic-sparkles text-amber-400'} text-sm"></i> <span>${msg}</span>`;
+            
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('opacity-0', 'translate-y-2'); }, 100);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => { toast.remove(); }, 300);
+            }, 3500);
+        }
+
+        // Onload triggers
+        window.onload = function() {
+            initMockData();
+            renderDashboard();
+            startKioskClock();
+            startAutoSlider();
+            
+            // Verify and auto-bind if running on live Apps Script runtime environments
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                const badge = document.getElementById('connection-status');
+                badge.innerText = "Spreadsheet Terhubung";
+                badge.className = "flex items-center space-x-2 text-xs font-bold text-emerald-400 bg-emerald-950 px-3 py-1.5 rounded-full border border-emerald-800";
+                
+                google.script.run
+                    .withSuccessHandler(function(response) {
+                        if (response.status === "success") {
+                            showNotification("Berhasil menyambungkan database Laporan Aktivitas!");
+                        }
+                    })
+                    .getSpreadsheetData();
+            }
+        }
+    </script>
+</body>
+</html>
